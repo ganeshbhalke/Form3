@@ -1,0 +1,282 @@
+<h1 class="head">* Reactive Form *</h1>
+
+<div class="container mb-4">
+    <div class="row">
+        <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="UserForm" (ngSubmit)="onSubEve()">
+                    <div class="form-group">
+                        <label for="UserName"><b>UserName</b></label>
+                        <input type="text"
+                        formControlName="UserName"
+                        placeholder="UserName"
+                        id="UserName"
+                        class="form-control"
+                        >
+                        <strong class="text-danger"
+                        *ngIf="UserName.touched && UserName.hasError('required')"
+                        >
+                            The UserName is Required Feild...
+                        </strong>
+
+                        <ng-container *ngIf="f['UserName'].dirty">
+                        <strong class="text-danger"
+                        *ngIf="f['UserName'].hasError('minlength')"
+                        >
+                            The MinLength of Required should be 
+                            {{f['UserName'].errors?.['minlength'].requiredLength}} and actual Length of
+                            {{f['UserName'].errors?.['minlength'].actualLength}}
+                        </strong>
+                        <strong class="text-danger"
+                        *ngIf="f['UserName'].hasError('maxlength')"
+                        >
+                            The MinLength of Required should be 
+                            {{f['UserName'].errors?.['maxlength'].requiredLength}} and actual Length of
+                            {{f['UserName'].errors?.['maxlength'].actualLength}}
+                        </strong>
+                          
+
+                        <strong class="text-danger"
+                        *ngIf="f['UserName'].hasError('pattern')"
+                        >
+                            UserName Is Invalid Pattern
+                        </strong>
+                        </ng-container>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><b>E-Mail</b></label>
+                        <input type="text"
+                        class="form-control"
+                         placeholder="E-mail"
+                        formControlName="email"
+                        id="email"
+                        >
+                        <strong class="text-danger"
+                        *ngIf="f['email'].touched && f['email'].hasError('required')"
+                        >
+                            The Email Required Feild..!!
+                        </strong>
+
+                        <strong class="text-danger"
+                        *ngIf="f['email'].dirty && f['email'].hasError('pattern')"
+                        >
+                            The Email of Required Pattern EX:ganeshb20@gmail.com
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empId"><b>EmpId</b></label>
+                        <input type="text"
+                        class="form-control"
+                           placeholder="Emp_ID"
+                        formControlName="empId"
+                        id="empId"
+                        > 
+                        <strong class="text-danger"
+                        *ngIf="f['empId'].touched && f['empId'].hasError('required')"
+                        >
+                            The EMP ID is Required Feild 
+                        </strong>
+
+                        <strong class="text-danger"
+                        *ngIf="f['empId'].dirty && f['empId'].hasError('invalidEmpId')"
+                        >
+                             {{f['empId'].errors?.['invalidEmpId']}}
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Gender :</h3>
+                        <label [for]="gender" class="mr-3" *ngFor="let gender of genderArr">
+                            <input type="radio"
+                            formControlName="gender"
+                            [value]="gender"
+                            >
+                            {{gender}}
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h2><b>*CurrentAddress</b></h2>
+                            <ng-container formGroupName="CurrentAddress">
+                                <div class="form-group">
+                                    <label for="curr-country"><b>Country</b></label>
+                                    <select 
+                                    type="text"
+                                     id="curr-country"
+                                    formControlName="country"
+                                     placeholder="Country"
+                                    class="form-control"
+                                    >
+                                <option [value]="country.Country" *ngFor="let country of CountryArr">
+                                    {{country.Country}}
+                                </option>    
+                                </select>
+                                <strong class="text-danger"
+                                *ngIf="f['CurrentAddress'].get('country')?.touched && f['CurrentAddress'].get('country')?.hasError('required')"
+                                >
+                                    The Country is Required Feild..
+                                </strong>
+                               
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="curr-state"><b>State</b></label>
+                                    <select  id="curr-state"
+                                    formControlName="state"
+                                     placeholder="State"
+                                    class="form-control"                                   
+                                    >
+                                <option [value]="state.stateName" *ngFor="let state of StateArr">
+                                    {{state.stateName}}
+                                </option>    
+                                </select>
+                                <strong class="text-danger"
+                                *ngIf="f['CurrentAddress'].get('state')?.touched && f['CurrentAddress'].get('state')?.hasError('required')"
+                                >
+                                    The State of Required Feild ..
+                                </strong>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="curr-city"><b>City</b></label>
+                                    <input type="text"
+                                    id="curr-city"
+                                    formControlName="city"
+                                     placeholder="City"
+                                    class="form-control"
+                                    
+                                    >
+                                    <strong class="text-danger"
+                                    *ngIf="f['CurrentAddress'].get('city')?.touched && f['CurrentAddress'].get('city')?.hasError('required')"
+                                    >
+                                        The City is Required Feild..
+                                    </strong>
+
+                                    <strong class="text-danger"
+                                *ngIf="f['CurrentAddress'].get('city')?.dirty && f['CurrentAddress'].get('city')?.hasError('minlength')"
+                                >
+                                    The MinLength of required must be 5 words
+                                </strong>
+
+                                 <strong class="text-danger"
+                                *ngIf="f['CurrentAddress'].get('city')?.dirty && f['CurrentAddress'].get('city')?.hasError('maxlength')"
+                                >
+                                    The MaxLength of Required must be 10 words
+                                </strong>
+                                <strong class="text-danger"
+                                *ngIf="f['CurrentAddress'].get('city')?.dirty && f['CurrentAddress'].get('city')?.hasError('pattern')"
+                                >
+                                    The City of InValid 
+                                </strong>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="curr-pincode"><b>PinCode</b></label>
+                                    <input type="text"
+                                    formControlName="pincode"
+                                    class="form-control"
+                                     placeholder="Pin_Code"
+                                    id="curr-pincode"
+                                    >
+                                    <strong class="text-danger"
+                                    *ngIf="f['CurrentAddress'].get('pincode')?.touched && f['CurrentAddress'].get('pincode')?.hasError('required')"
+                                    >
+                                        PinCode is Required 
+                                    </strong>
+                                       <strong class="text-danger"
+                                    *ngIf="f['CurrentAddress'].get('pincode')?.dirty && f['CurrentAddress'].get('pincode')?.hasError('minlength')"
+                                    >
+                                        The Minlength of Required 
+                                    </strong>
+                                
+                                </div>
+                                
+
+                            </ng-container>
+                        </div>
+                        <div class="col-md-6">
+                            <h2><b>*ParamnentAddress</b></h2>
+
+                              <ng-container formGroupName="ParamnentAddress">
+                                <div class="form-group">
+                                    <label for="param-country"><b>Country</b></label>
+                                    <select 
+                                    type="text"
+                                     id="param-country"
+                                      placeholder="Country"
+                                    formControlName="country"
+                                    class="form-control"
+                                    >
+                                <option [value]="country.Country" *ngFor="let country of CountryArr">
+                                    {{country.Country}}
+                                </option>    
+                                </select>
+                               
+                               
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="param-state"><b>State</b></label>
+                                    <select  id="param-state"
+                                    formControlName="state"
+                                     placeholder="State"
+                                    class="form-control"                                   
+                                    >
+                                <option [value]="state.stateName" *ngFor="let state of StateArr">
+                                    {{state.stateName}}
+                                </option>    
+                                </select>
+                               
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="param-city"><b>City</b></label>
+                                    <input type="text"
+                                    id="param-city"
+                                     placeholder="City"
+                                    formControlName="city"
+                                    class="form-control"
+                                    
+                                    >
+                                   
+                                </div>
+
+                                
+                                <div class="form-group">
+                                    <label for="param-pincode"><b>PinCode</b></label>
+                                    <input type="text"
+                                     placeholder="Pin_Code"
+                                    formControlName="pincode"
+                                    class="form-control"
+                                    id="param-pincode"
+                                    >
+                                   
+                                </div>
+
+                            </ng-container>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isAddSame">
+                            <input type="checkbox"
+                            formControlName="isAddSame"
+                            id="isAddSame"
+                            #chk
+                            (change)="AdddataSame(chk.checked)"
+                            ><b>CurrentAddress and ParamnentAddress are Same</b>
+                        </label>
+                    </div>
+
+                    <button
+                    [disabled]="this.UserForm.invalid"
+                     class="btn btn-primary btn-block">Form Submit</button>
+                
+                </form>
+                </div>
+            </div>
+        </div>
